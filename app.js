@@ -144,6 +144,12 @@
     if(emotion==="happy") ava.classList.add("elik-happy");
     if(emotion==="sad") ava.classList.add("elik-sad");
   }
+  function scrollToElik(){
+    // Прокручиваем к самому верху страницы: Элик стоит сразу под шапкой,
+    // поэтому его пузырь с подсказкой полностью виден.
+    try{ window.scrollTo({top:0, behavior:"smooth"}); }
+    catch(e){ window.scrollTo(0, 0); }
+  }
 
   /* ============ ЭЛИК: РЕЧЬ ============ */
   function elikSay(text, emotion){
@@ -359,7 +365,7 @@
       tip.className="btn btn-soft tip-btn";
       tip.textContent="Подсказка";
       tip.setAttribute("aria-label","Подсказка для «"+m.item+"»");
-      tip.addEventListener("click", function(){ setElikEmotion("idle", "Элик: «"+m.hint+"»"); });
+      tip.addEventListener("click", function(){ setElikEmotion("idle", "Элик: «"+m.hint+"»"); scrollToElik(); });
       wrap.appendChild(tip);
       row.appendChild(it); row.appendChild(ar); row.appendChild(wrap);
       f.appendChild(row);
